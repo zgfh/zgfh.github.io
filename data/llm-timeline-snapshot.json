@@ -4907,6 +4907,17 @@
     "url": "https://www.stepfun.com/news/step-3-7-flash"
   },
   {
+    "date": "2026-11-30",
+    "kind": "开放 API",
+    "name": "Step 5",
+    "note": "阶跃星辰在开放平台上线正式版 Step 5（模型 ID step-5）：面向智能体工作的旗舰模型，支持文本、图像与视频输入，1M 词元上下文、最大输出 64K，推理强度可选 low/medium/high/xhigh/max；定价每百万词元输入（缓存未命中）1.00 美元、缓存命中 0.10、输出 2.70 美元；与 9 月发布的开放权重预览版 Step 5 Preview 为不同模型。",
+    "org": "StepFun",
+    "source": "官方模型文档与定价表",
+    "stage": "开放平台 API（Chat Completions / Messages / Responses）",
+    "url": "https://platform.stepfun.ai/docs/en/guides/models/step-5",
+    "url2": "https://platform.stepfun.ai/docs/en/guides/pricing/details"
+  },
+  {
     "date": "2026-09-20",
     "kind": "预览",
     "name": "Step 5 Preview",
