@@ -25,7 +25,6 @@ EXPECTED_HOME_IMAGE="ghcr.nju.edu.cn/zgfh/zgfh.github.io:${TAG}"
 EXPECTED_HANGUO_IMAGE="ghcr.io/zgfh/zgfh.github.io:${TAG}"
 STARTED_AT=$(date +%s)
 LAST_STATUS=""
-FINISHED=false
 
 require_command() {
   command -v "$1" >/dev/null || {
@@ -37,37 +36,6 @@ require_command() {
 for command_name in curl jq kubectl base64; do
   require_command "$command_name"
 done
-
-notify() {
-  local status=$1
-  local detail=$2
-  local webhook=""
-  local template="red"
-  [[ "$status" == "SUCCESS" ]] && template="green"
-
-  webhook=$(kubectl -n home get secret jenkins-feishu \
-    -o jsonpath='{.data.FEISHU_WEBHOOK_URL}' 2>/dev/null | base64 -d || true)
-  if [[ -z "$webhook" ]]; then
-    echo "notification skipped: jenkins-feishu webhook is unavailable" >&2
-    return 0
-  fi
-
-  jq -n \
-    --arg title "Blog Publish ${status}" \
-    --arg template "$template" \
-    --arg content "**Status:** ${status}\n**Commit:** ${COMMIT_SHA}\n**URL:** ${ARTICLE_URL}\n${detail}" \
-    '{msg_type:"interactive",card:{header:{title:{tag:"plain_text",content:$title},template:$template},elements:[{tag:"markdown",content:$content}]}}' \
-    | curl -fsS -X POST "$webhook" -H 'Content-Type: application/json' -d @- >/dev/null
-}
-
-on_exit() {
-  local exit_code=$?
-  if [[ "$FINISHED" != true ]]; then
-    local duration=$(( $(date +%s) - STARTED_AT ))
-    notify "FAILURE" "**Stage:** ${LAST_STATUS:-startup}\n**Duration:** ${duration}s\n**Exit:** ${exit_code}" || true
-  fi
-}
-trap on_exit EXIT
 
 deadline=$((STARTED_AT + TIMEOUT_SECONDS))
 
@@ -187,6 +155,4 @@ wait_deployments
 wait_content
 
 duration=$(( $(date +%s) - STARTED_AT ))
-notify "SUCCESS" "**Duration:** ${duration}s\n**Home:** ${EXPECTED_HOME_IMAGE}\n**Hanguo:** ${EXPECTED_HANGUO_IMAGE}"
-FINISHED=true
 echo "publish=success commit=${COMMIT_SHA} url=${ARTICLE_URL} duration=${duration}s"

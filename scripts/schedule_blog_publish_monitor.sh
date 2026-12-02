@@ -1,38 +1,53 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-REMOTE_HOST=${REMOTE_HOST:-root@192.168.1.205}
-REMOTE_SCRIPT=${REMOTE_SCRIPT:-/usr/local/libexec/monitor_blog_publish.sh}
+CC_CONNECT_BIN=${CC_CONNECT_BIN:-/usr/local/bin/cc-connect}
+CC_PROJECT=${CC_PROJECT:-codex-feishu}
+CC_SESSION_KEY=${CC_SESSION_KEY:-}
 
 usage() {
-  echo "usage: $0 <commit-ref> <article-url> <sitemap-path>" >&2
+  echo "usage: $0 <commit-ref> <article-url> <sitemap-path> --session-key <cc-connect-session-key>" >&2
   exit 2
 }
 
-[[ $# -eq 3 ]] || usage
+[[ $# -ge 3 ]] || usage
 COMMIT_SHA=$(git rev-parse "$1^{commit}")
 ARTICLE_URL=$2
 SITEMAP_PATH=$3
+shift 3
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --session-key)
+      [[ $# -ge 2 ]] || usage
+      CC_SESSION_KEY=$2
+      shift 2
+      ;;
+    --project)
+      [[ $# -ge 2 ]] || usage
+      CC_PROJECT=$2
+      shift 2
+      ;;
+    *) usage ;;
+  esac
+done
 
 [[ "$COMMIT_SHA" =~ ^[0-9a-f]{40}$ ]] || usage
 [[ "$ARTICLE_URL" == https://www.daozzg.com/* ]] || usage
 [[ "$SITEMAP_PATH" == /docs/*/ ]] || usage
+[[ -n "$CC_SESSION_KEY" ]] || usage
 
 SHORT_SHA=${COMMIT_SHA:0:7}
-UNIT="blog-publish-${SHORT_SHA}"
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+MONITOR_SCRIPT="$SCRIPT_DIR/monitor_blog_publish.sh"
+PROMPT="运行 ${MONITOR_SCRIPT} ${COMMIT_SHA} ${ARTICLE_URL} ${SITEMAP_PATH}，安静等待脚本完成。只向用户回报最终结果：成功时给出正式 URL、commit 和已验证项目；失败时给出失败阶段与恢复建议。不要重复轮询过程，也不要修改任何文件。"
 
-scp "$SCRIPT_DIR/monitor_blog_publish.sh" "${REMOTE_HOST}:/tmp/monitor_blog_publish.sh"
-ssh "$REMOTE_HOST" \
-  install -m 0755 /tmp/monitor_blog_publish.sh "$REMOTE_SCRIPT"
-ssh "$REMOTE_HOST" \
-  systemd-run \
-    --unit="$UNIT" \
-    --on-active=30s \
-    --collect \
-    --property=Type=oneshot \
-    "$REMOTE_SCRIPT" "$COMMIT_SHA" "$ARTICLE_URL" "$SITEMAP_PATH"
+"$CC_CONNECT_BIN" timer add \
+  --delay 1m \
+  --project "$CC_PROJECT" \
+  --session-key "$CC_SESSION_KEY" \
+  --prompt "$PROMPT" \
+  --desc "Follow blog publish ${SHORT_SHA}" \
+  --mute \
+  --timeout-mins 35
 
-echo "scheduled=${UNIT}.timer commit=${COMMIT_SHA}"
-echo "status: ssh ${REMOTE_HOST} systemctl status ${UNIT}.service"
-echo "logs:   ssh ${REMOTE_HOST} journalctl -u ${UNIT}.service -f"
+echo "scheduled=cc-connect-timer commit=${COMMIT_SHA}"
