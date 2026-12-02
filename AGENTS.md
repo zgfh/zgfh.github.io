@@ -137,8 +137,9 @@ content/docs/web/
 3. 写完后先启动 Hugo 本地预览，实际请求文章页面和图片，向用户提供预览地址。
 4. 在用户明确确认预览效果前，不得 push。用户仅说“提交”时可以创建本地 commit，但不能据此推断允许 push。
 5. 用户确认后再 push 到远程仓库。
-6. push 后使用 `scripts/monitor_pages_publish.sh` 监控 `pages.yaml` 对应提交的 GitHub Actions 状态；优先让脚本轮询并仅在状态变化时输出，避免在对话中频繁调用工具消耗 token。
-7. Actions 成功后继续检查目标线上 URL 返回 HTTP 200，最后把正式线上地址交付给用户。
-8. 如果构建、部署或线上检查失败，报告失败步骤和工作流 URL，不得声称发布完成。
+6. push 后调用一次 `scripts/schedule_blog_publish_monitor.sh <commit> <文章 URL> <sitemap 路径>`，由 205 节点上的一次性 systemd timer 在后台跟踪完整发布链路。不要在对话中持续轮询。
+7. 后台脚本会检查 Pages、两条镜像工作流、GHCR/NJU 制品、双集群 Deployment、文章 URL 和 sitemap，并通过飞书仅发送最终成功或失败通知。
+8. 收到成功通知后再把正式线上地址交付给用户；失败时根据通知中的阶段查看对应 transient service 日志。
+9. 如果构建、部署或线上检查失败，报告失败步骤和工作流 URL，不得声称发布完成。
 
 默认线上域名为 `https://www.daozzg.com/`。文章正式 URL 应根据 Hugo section、slug 和实际构建结果确定，不要只靠文件路径猜测。
