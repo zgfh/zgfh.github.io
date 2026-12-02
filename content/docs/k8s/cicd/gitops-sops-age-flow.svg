@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="title desc">
+  <title id="title">SOPS、Age 与 Argo CD 的 GitOps 密钥加密流程</title>
+  <desc id="desc">开发者用 Age 公钥通过 SOPS 加密配置，密文提交 Git，Argo CD repo-server 使用集群中受控的私钥解密并向 Kubernetes 发布。</desc>
+  <defs><linearGradient id="bg" x1="0" x2="1"><stop stop-color="#091b2c"/><stop offset="1" stop-color="#102f43"/></linearGradient><filter id="s"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-opacity=".22"/></filter></defs>
+  <rect width="1200" height="540" rx="24" fill="url(#bg)"/>
+  <text x="70" y="78" fill="#fff" font-family="Arial, sans-serif" font-size="33" font-weight="700">GitOps 密钥加密：密文流动，解密受控</text>
+  <text x="70" y="112" fill="#a9c7d8" font-family="Arial, sans-serif" font-size="18">SOPS + Age + Argo CD + KSOPS</text>
+  <g font-family="Arial, sans-serif" filter="url(#s)">
+    <rect x="70" y="190" width="220" height="190" rx="18" fill="#f7fbff"/><text x="100" y="235" fill="#12334a" font-size="25" font-weight="700">开发者</text><text x="100" y="274" fill="#4b6575" font-size="18">Age 公钥加密</text><text x="100" y="305" fill="#4b6575" font-size="18">本地按需解密</text><rect x="100" y="326" width="126" height="30" rx="15" fill="#ddf6e8"/><text x="116" y="347" fill="#167344" font-size="15">私钥不进仓库</text>
+    <rect x="430" y="190" width="220" height="190" rx="18" fill="#f7fbff"/><text x="460" y="235" fill="#12334a" font-size="25" font-weight="700">Git 仓库</text><text x="460" y="274" fill="#4b6575" font-size="18">.sops.yaml</text><text x="460" y="305" fill="#4b6575" font-size="18">secret.sops.yaml</text><rect x="460" y="326" width="112" height="30" rx="15" fill="#e2ecff"/><text x="480" y="347" fill="#2453a6" font-size="15">仅存密文</text>
+    <rect x="790" y="190" width="340" height="190" rx="18" fill="#f7fbff"/><text x="820" y="235" fill="#12334a" font-size="25" font-weight="700">Argo CD repo-server</text><text x="820" y="274" fill="#4b6575" font-size="18">KSOPS 渲染时解密</text><text x="820" y="305" fill="#4b6575" font-size="18">同步至 Kubernetes API</text><rect x="820" y="326" width="210" height="30" rx="15" fill="#fff0da"/><text x="842" y="347" fill="#9c5910" font-size="15">私钥只读挂载在集群</text>
+  </g>
+  <g fill="none" stroke="#62d9bf" stroke-width="5" stroke-linecap="round"><path d="M310 285h92"/><path d="M670 285h92"/></g><g fill="#62d9bf"><path d="m402 275 20 10-20 10z"/><path d="m762 275 20 10-20 10z"/></g>
+  <text x="316" y="258" fill="#b9efe1" font-family="Arial, sans-serif" font-size="16">git push</text><text x="675" y="258" fill="#b9efe1" font-family="Arial, sans-serif" font-size="16">pull &amp; render</text>
+  <path d="M960 397v50" stroke="#ffca72" stroke-width="5" stroke-linecap="round"/><path d="m950 447 10 20 10-20z" fill="#ffca72"/><text x="828" y="505" fill="#d9e9f1" font-family="Arial, sans-serif" font-size="18">Kubernetes：只接收渲染后的资源</text>
+</svg>
+

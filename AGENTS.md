@@ -143,3 +143,33 @@ content/docs/web/
 9. 如果构建、部署或线上检查失败，报告失败步骤和工作流 URL，不得声称发布完成。
 
 默认线上域名为 `https://www.daozzg.com/`。文章正式 URL 应根据 Hugo section、slug 和实际构建结果确定，不要只靠文件路径猜测。
+
+### 外部预览规则
+
+- 统一使用固定预览站 `https://blog-preview.t.daozzg.com/`，由一个持续运行的共享预览服务提供博客页面；不要为每篇文章创建临时子域名。
+- 文章通过共享预览目录中的页面路径预览。多篇文章可在同一个预览站并行查看；内容更新后，重新构建或增量更新共享预览目录即可，无需重新部署外网入口。
+- 每次交付前，实际请求文章页面及其图片、下载链接，确认均返回 HTTP 200。预览仅用于确认效果，不得据此推断允许 push。
+- 固定预览服务由维护者统一管理；除非用户明确要求停止，不要因某一篇文章确认而关闭服务或移除 FRP 路由。
+
+#### 共享预览服务：协作、检查与恢复
+
+共享预览服务由两个固定组件组成：`192.168.1.202` 的 `zgfh-preview-http.service` 在 `192.168.1.202:1315` 提供仓库 `public/` 目录；Home 集群 `192.168.1.205` 上 `home` namespace 的 `home-frpc-taiwan` Pod 通过 `0-project/taiwan/frp/frpc.yaml` 将该地址暴露为 `blog-preview.t.daozzg.com`。FRP 只能由该 Pod 运行，**不得**在 202 或其他机器启动第二个预览 FRPC。
+
+1. 在构建、重启或宣称服务故障前，先检查外部页面、两个 systemd 服务和本地页面：
+
+   ```bash
+   curl -fsS -o /dev/null -w '%{http_code}\n' \
+     'https://blog-preview.t.daozzg.com/docs/<文章路径>/'
+   ssh -o ConnectTimeout=15 -T root@192.168.1.202 \
+     'systemctl is-active zgfh-preview-http.service zgfh-preview-frpc.service; \
+      curl -fsS -o /dev/null -w "local=%{http_code}\\n" \
+        http://127.0.0.1:1315/docs/<文章路径>/'
+   ```
+
+2. 若本地页面返回 `200` 而外部请求失败，任何 agent 都可以重启已有的共享服务，但**必须且只能**通过仓库内的统一入口执行。该入口在 205 上使用 `flock` 串行化操作，并依次重启 202 的 HTTP 服务和 205 的 FRPC Pod；并发调用会等待同一把锁，不能再各自执行 `systemctl`、另起 FRPC 或重配入口：
+
+   ```bash
+   bash scripts/restart_preview.sh
+   ```
+
+3. 若本地页面为 `404` 或旧内容，说明 `public/` 尚未构建到最新工作树；由负责该文章的 agent 构建一次后再检查，其他 agent 不重复构建。若统一重启入口报服务不存在（`Unit ... could not be found`）、重启失败，或 FRP 配置/入口需要变更，停止操作并报告维护者；不得猜测启动参数、重建 transient unit，或改动 FRP/DNS。

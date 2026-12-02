@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="880" viewBox="0 0 1440 880" role="img" aria-labelledby="title desc">
+  <title id="title">监控系统总览</title>
+  <desc id="desc">Uptime Kuma、Jenkins 巡检与飞书和邮件告警协作的分层监控架构</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#eef5f2"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#17324d" flood-opacity=".12"/></filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#6b7d8d"/></marker>
+    <style>
+      .h{font:700 31px system-ui,-apple-system,'Microsoft YaHei',sans-serif;fill:#17324d}.st{font:500 17px system-ui,-apple-system,'Microsoft YaHei',sans-serif;fill:#5c6d7b}.t{font:700 22px system-ui,-apple-system,'Microsoft YaHei',sans-serif;fill:#17324d}.p{font:500 16px system-ui,-apple-system,'Microsoft YaHei',sans-serif;fill:#405466}.small{font:500 14px system-ui,-apple-system,'Microsoft YaHei',sans-serif;fill:#405466}.pill{font:700 14px system-ui,-apple-system,'Microsoft YaHei',sans-serif;fill:#fff}.line{stroke:#6b7d8d;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1440" height="880" fill="url(#bg)"/>
+  <text x="70" y="76" class="h">我的监控系统：从服务可用到基础设施健康</text>
+  <text x="70" y="111" class="st">快检发现问题 · 深检定位问题 · 多通道通知问题</text>
+
+  <rect x="70" y="160" width="390" height="490" rx="22" fill="#fff" filter="url(#shadow)"/>
+  <rect x="70" y="160" width="390" height="70" rx="22" fill="#2374ab"/><rect x="70" y="208" width="390" height="22" fill="#2374ab"/>
+  <text x="100" y="204" class="t" fill="#fff" style="fill:#fff">第一层：Uptime Kuma</text>
+  <text x="100" y="270" class="p">每分钟主动探测，负责第一时间发现</text>
+  <rect x="100" y="296" width="330" height="76" rx="12" fill="#eaf4fb"/><circle cx="125" cy="334" r="10" fill="#24a36a"/><text x="150" y="329" class="t">17 个 HTTP 检查</text><text x="150" y="353" class="small">网站、API、CDN、镜像仓库、集群 API</text>
+  <rect x="100" y="389" width="330" height="76" rx="12" fill="#eaf4fb"/><circle cx="125" cy="427" r="10" fill="#24a36a"/><text x="150" y="422" class="t">4 个 Ping 检查</text><text x="150" y="446" class="small">201、202、203、205 等内网主机</text>
+  <rect x="100" y="482" width="330" height="76" rx="12" fill="#eaf4fb"/><text x="122" y="516" class="t">3 个业务分组</text><text x="122" y="540" class="small">home、cn、hanguo，状态页按域划分</text>
+  <text x="100" y="606" class="small">失败重试、TLS 证书有效期提醒、</text><text x="100" y="629" class="small">24 小时重发间隔，降低偶发抖动噪声</text>
+
+  <rect x="525" y="160" width="390" height="490" rx="22" fill="#fff" filter="url(#shadow)"/>
+  <rect x="525" y="160" width="390" height="70" rx="22" fill="#8656a7"/><rect x="525" y="208" width="390" height="22" fill="#8656a7"/>
+  <text x="555" y="204" class="t" style="fill:#fff">第二层：Jenkins 深度巡检</text>
+  <text x="555" y="270" class="p">每 5 分钟或每天执行，负责判断原因</text>
+  <rect x="555" y="296" width="330" height="76" rx="12" fill="#f4eff8"/><text x="577" y="329" class="t">存储与备份</text><text x="577" y="353" class="small">挂载点、GlusterFS、SMART、Restic</text>
+  <rect x="555" y="389" width="330" height="76" rx="12" fill="#f4eff8"/><text x="577" y="422" class="t">物理主机健康</text><text x="577" y="446" class="small">CPU / 磁盘 / NVMe 温度与 SSH 连通性</text>
+  <rect x="555" y="482" width="330" height="76" rx="12" fill="#f4eff8"/><text x="577" y="516" class="t">集群与任务巡检</text><text x="577" y="540" class="small">节点、工作负载、Pod、近期异常构建</text>
+  <text x="555" y="606" class="small">每天 07:00 统一汇总两个集群；</text><text x="555" y="629" class="small">正常静默，只将异常升级为告警</text>
+
+  <rect x="980" y="160" width="390" height="490" rx="22" fill="#fff" filter="url(#shadow)"/>
+  <rect x="980" y="160" width="390" height="70" rx="22" fill="#d2624c"/><rect x="980" y="208" width="390" height="22" fill="#d2624c"/>
+  <text x="1010" y="204" class="t" style="fill:#fff">第三层：告警与恢复</text>
+  <text x="1010" y="270" class="p">让异常到达正确的人，并保留处置入口</text>
+  <rect x="1010" y="296" width="330" height="76" rx="12" fill="#fdf0ed"/><text x="1032" y="329" class="t">飞书 Webhook</text><text x="1032" y="353" class="small">即时告警，附带任务、节点与故障详情</text>
+  <rect x="1010" y="389" width="330" height="76" rx="12" fill="#fdf0ed"/><text x="1032" y="422" class="t">邮件通知</text><text x="1032" y="446" class="small">与即时消息并行，避免单一通知通道失效</text>
+  <rect x="1010" y="482" width="330" height="76" rx="12" fill="#fdf0ed"/><text x="1032" y="516" class="t">公开状态页与构建链接</text><text x="1032" y="540" class="small">快速观察服务状态，跳转 Jenkins 查看证据</text>
+  <text x="1010" y="606" class="small">告警只在失败时发送；成功不刷屏，</text><text x="1010" y="629" class="small">避免“正常消息”淹没真正的异常</text>
+
+  <path d="M460 405 L525 405" class="line"/><path d="M915 405 L980 405" class="line"/>
+  <rect x="178" y="724" width="1084" height="88" rx="18" fill="#17324d"/><text x="220" y="762" class="pill">组织原则</text><text x="220" y="790" style="font:500 19px system-ui,-apple-system,'Microsoft YaHei',sans-serif;fill:#fff">按监测对象分层，而不是按工具堆叠：服务可用性 → 基础设施健康 → 告警与人工处置</text>
+</svg>

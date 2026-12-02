@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="530" viewBox="0 0 1200 530" role="img" aria-labelledby="title desc">
+  <title id="title">证书管理流程</title><desc id="desc">DNS-01 签发的通配符证书被同步到 Kubernetes Secret 与七牛；cert-manager 同时处理集群内标准证书对象。</desc>
+  <defs><style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif;fill:#152238}.h{font-size:25px;font-weight:700}.p{font-size:17px}.s{font-size:15px;fill:#526177}.box{stroke-width:2}.line{stroke:#64748b;stroke-width:3;fill:none;marker-end:url(#arrow)}</style><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/></marker></defs>
+  <rect width="1200" height="530" fill="#f8fafc"/>
+  <text x="60" y="58" class="h">我的证书管理：按使用场景分两条链路</text>
+  <rect x="60" y="105" width="220" height="105" rx="16" fill="#e0f2fe" stroke="#0284c7" class="box"/><text x="85" y="148" class="h">DNS 服务商</text><text x="85" y="180" class="p">DNS-01 验证</text>
+  <rect x="400" y="105" width="290" height="105" rx="16" fill="#dcfce7" stroke="#16a34a" class="box"/><text x="425" y="148" class="h">acme.sh</text><text x="425" y="180" class="p">申请、续期、部署钩子</text>
+  <rect x="820" y="75" width="300" height="105" rx="16" fill="#fef3c7" stroke="#d97706" class="box"/><text x="845" y="118" class="h">Kubernetes Secret</text><text x="845" y="150" class="p">home / cloud / hanguo</text>
+  <rect x="820" y="235" width="300" height="105" rx="16" fill="#fef3c7" stroke="#d97706" class="box"/><text x="845" y="278" class="h">七牛证书部署</text><text x="845" y="310" class="p">静态站点与 CDN</text>
+  <path d="M280 157 H395" class="line"/><path d="M690 137 H815" class="line"/><path d="M690 180 C760 250 760 285 815 285" class="line"/>
+  <rect x="60" y="355" width="290" height="105" rx="16" fill="#ede9fe" stroke="#7c3aed" class="box"/><text x="85" y="398" class="h">cert-manager</text><text x="85" y="430" class="p">标准 Certificate API</text>
+  <rect x="465" y="355" width="300" height="105" rx="16" fill="#f1f5f9" stroke="#64748b" class="box"/><text x="490" y="398" class="h">ClusterIssuer</text><text x="490" y="430" class="p">staging / production</text>
+  <rect x="880" y="355" width="240" height="105" rx="16" fill="#f1f5f9" stroke="#64748b" class="box"/><text x="905" y="398" class="h">Certificate</text><text x="905" y="430" class="p">按 namespace 使用</text>
+  <path d="M350 407 H460" class="line"/><path d="M765 407 H875" class="line"/>
+</svg>
