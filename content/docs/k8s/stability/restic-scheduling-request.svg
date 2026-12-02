@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="760" viewBox="0 0 1500 760" role="img" aria-labelledby="title desc">
+  <title id="title">Restic Pod 因 CPU request 无法调度</title>
+  <desc id="desc">解释 request、实时使用率、调度失败、修复和预防。</desc>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#64748b"/></marker></defs>
+  <rect width="1500" height="760" rx="28" fill="#f8fafc"/>
+  <text x="750" y="58" text-anchor="middle" font-family="sans-serif" font-size="34" font-weight="700" fill="#0f172a">Restic Pending：节点看起来不忙，为什么还是调度不上？</text>
+  <g font-family="sans-serif">
+    <rect x="90" y="125" width="400" height="250" rx="22" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <text x="290" y="170" text-anchor="middle" font-size="25" font-weight="700" fill="#9a3412">节点调度账本</text>
+    <text x="130" y="220" font-size="20" fill="#7c2d12">Allocatable CPU</text><text x="430" y="220" text-anchor="end" font-size="20" font-weight="700" fill="#7c2d12">2000m</text>
+    <rect x="130" y="245" width="320" height="34" rx="17" fill="#fed7aa"/>
+    <rect x="130" y="245" width="316" height="34" rx="17" fill="#f97316"/>
+    <text x="290" y="269" text-anchor="middle" font-size="17" font-weight="700" fill="white">已声明 requests：1975m（98%）</text>
+    <text x="130" y="320" font-size="20" fill="#7c2d12">调度剩余</text><text x="430" y="320" text-anchor="end" font-size="20" font-weight="700" fill="#dc2626">25m</text>
+    <path d="M490 250H590" stroke="#64748b" stroke-width="4" marker-end="url(#a)"/>
+    <rect x="600" y="125" width="300" height="250" rx="22" fill="#fff1f2" stroke="#fb7185" stroke-width="2"/>
+    <text x="750" y="170" text-anchor="middle" font-size="25" font-weight="700" fill="#9f1239">备份 Pod</text>
+    <text x="750" y="225" text-anchor="middle" font-size="22" fill="#881337">请求 CPU：100m</text>
+    <text x="750" y="270" text-anchor="middle" font-size="21" fill="#881337">100m &gt; 25m</text>
+    <rect x="650" y="305" width="200" height="45" rx="22" fill="#be123c"/>
+    <text x="750" y="335" text-anchor="middle" font-size="20" font-weight="700" fill="white">Insufficient cpu</text>
+    <path d="M900 250H1000" stroke="#64748b" stroke-width="4" marker-end="url(#a)"/>
+    <rect x="1010" y="125" width="400" height="250" rx="22" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+    <text x="1210" y="170" text-anchor="middle" font-size="25" font-weight="700" fill="#1d4ed8">修复</text>
+    <text x="1050" y="220" font-size="20" fill="#1e3a8a">IO 型 Restic request：100m → 10m</text>
+    <rect x="1050" y="245" width="320" height="34" rx="17" fill="#dbeafe"/>
+    <rect x="1050" y="245" width="32" height="34" rx="17" fill="#3b82f6"/>
+    <text x="1210" y="305" text-anchor="middle" font-size="20" fill="#1e3a8a">保留 limit 500m，允许执行时突发</text>
+    <text x="1210" y="340" text-anchor="middle" font-size="20" font-weight="700" fill="#1d4ed8">Pod 7 秒完成</text>
+
+    <rect x="90" y="425" width="620" height="230" rx="20" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+    <text x="400" y="470" text-anchor="middle" font-size="25" font-weight="700" fill="#334155">容易误判的地方</text>
+    <text x="130" y="520" font-size="20" fill="#475569">• kubectl top 展示实时使用量</text>
+    <text x="130" y="560" font-size="20" fill="#475569">• scheduler 使用声明的 request 做容量判断</text>
+    <text x="130" y="600" font-size="20" fill="#475569">• “CPU 看起来很空”不等于还能调度</text>
+
+    <rect x="790" y="425" width="620" height="230" rx="20" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+    <text x="1100" y="470" text-anchor="middle" font-size="25" font-weight="700" fill="#047857">如何避免</text>
+    <text x="830" y="520" font-size="20" fill="#065f46">• 定期检查节点 request 水位，而不只看 top</text>
+    <text x="830" y="560" font-size="20" fill="#065f46">• 为批处理任务设置符合画像的 request</text>
+    <text x="830" y="600" font-size="20" fill="#065f46">• 对 Pending + FailedScheduling 建立告警</text>
+  </g>
+  <text x="750" y="715" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#0f766e">诊断顺序：describe Pod 看调度事件 → describe Node 看 requests → 再决定降 request 或扩容</text>
+</svg>

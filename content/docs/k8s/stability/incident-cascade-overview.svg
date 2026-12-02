@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="920" viewBox="0 0 1500 920" role="img" aria-labelledby="title desc">
+  <title id="title">多集群故障级联总览</title>
+  <desc id="desc">远端主机 SSH 中断如何级联为节点、端口、API、备份和监控告警，以及正确的恢复顺序。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker>
+    <filter id="shadow"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-opacity=".15"/></filter>
+  </defs>
+  <rect width="1500" height="920" rx="28" fill="#f8fafc"/>
+  <text x="750" y="62" text-anchor="middle" font-family="sans-serif" font-size="34" font-weight="700" fill="#0f172a">14 条告警，其实是一个共享依赖引发的级联故障</text>
+  <rect x="500" y="100" width="500" height="100" rx="20" fill="#fee2e2" stroke="#ef4444" stroke-width="3" filter="url(#shadow)"/>
+  <text x="750" y="142" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="700" fill="#991b1b">共同根因：远端 gouyun SSH 长时间不可达</text>
+  <text x="750" y="177" text-anchor="middle" font-family="sans-serif" font-size="21" fill="#b91c1c">两个虚拟节点控制器和一条 API 隧道同时失去依赖</text>
+  <path d="M750 200 V240 H315 V275" fill="none" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M750 200 V240 H750 V275" fill="none" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M750 200 V240 H1185 V275" fill="none" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="90" y="275" width="450" height="140" rx="18" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+    <rect x="525" y="275" width="450" height="140" rx="18" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+    <rect x="960" y="275" width="450" height="140" rx="18" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+  </g>
+  <text x="315" y="315" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="700" fill="#9a3412">home 虚拟节点 NotReady</text>
+  <text x="315" y="352" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#7c2d12">旧 ss-server Compose 未清理</text>
+  <text x="315" y="384" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#7c2d12">新 Pod 与旧容器争抢服务端口</text>
+  <text x="750" y="315" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="700" fill="#9a3412">韩国虚拟节点 NotReady</text>
+  <text x="750" y="352" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#7c2d12">旧 kcptun-client 占用 80/443</text>
+  <text x="750" y="384" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#7c2d12">博客、CDN、镜像入口不可用</text>
+  <text x="1185" y="315" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="700" fill="#854d0e">SSH API 隧道断开</text>
+  <text x="1185" y="352" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#713f12">hanguo-home API not ready</text>
+  <text x="1185" y="384" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#713f12">备份被误报为 CronJob 不存在</text>
+  <path d="M315 415 V465" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M750 415 V465" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M1185 415 V465" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="90" y="470" width="450" height="125" rx="18" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+    <rect x="525" y="470" width="450" height="125" rx="18" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+    <rect x="960" y="470" width="450" height="125" rx="18" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  </g>
+  <text x="315" y="510" text-anchor="middle" font-family="sans-serif" font-size="23" font-weight="700" fill="#1d4ed8">修复</text>
+  <text x="315" y="548" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#1e3a8a">清理旧 Compose，让新 Pod 取得端口</text>
+  <text x="315" y="578" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#1e3a8a">确认 ss-server 7/7 Running</text>
+  <text x="750" y="510" text-anchor="middle" font-family="sans-serif" font-size="23" font-weight="700" fill="#1d4ed8">修复</text>
+  <text x="750" y="548" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#1e3a8a">清理旧 kcptun-client Compose</text>
+  <text x="750" y="578" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#1e3a8a">恢复 80/443 和外部服务</text>
+  <text x="1185" y="510" text-anchor="middle" font-family="sans-serif" font-size="23" font-weight="700" fill="#1d4ed8">修复</text>
+  <text x="1185" y="548" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#1e3a8a">确认跳板恢复，重建 ssh-proxy</text>
+  <text x="1185" y="578" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#1e3a8a">重新验证 /readyz 与备份模板</text>
+  <text x="120" y="665" font-family="sans-serif" font-size="26" font-weight="700" fill="#0f172a">正确恢复顺序</text>
+  <g font-family="sans-serif" font-size="21" font-weight="700">
+    <rect x="120" y="700" width="210" height="74" rx="37" fill="#0f766e"/><text x="225" y="746" text-anchor="middle" fill="white">1. 共同依赖</text>
+    <path d="M330 737 H390" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="400" y="700" width="210" height="74" rx="37" fill="#0f766e"/><text x="505" y="746" text-anchor="middle" fill="white">2. 节点与隧道</text>
+    <path d="M610 737 H670" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="680" y="700" width="210" height="74" rx="37" fill="#0f766e"/><text x="785" y="746" text-anchor="middle" fill="white">3. 远端容器</text>
+    <path d="M890 737 H950" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="960" y="700" width="210" height="74" rx="37" fill="#0f766e"/><text x="1065" y="746" text-anchor="middle" fill="white">4. 上层任务</text>
+    <path d="M1170 737 H1230" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="1240" y="700" width="150" height="74" rx="37" fill="#0f766e"/><text x="1315" y="746" text-anchor="middle" fill="white">5. 巡检</text>
+  </g>
+  <rect x="120" y="820" width="1270" height="62" rx="16" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="755" y="860" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#166534">原则：从共享依赖向业务层恢复，不要从 14 条告警逐条重启服务</text>
+</svg>

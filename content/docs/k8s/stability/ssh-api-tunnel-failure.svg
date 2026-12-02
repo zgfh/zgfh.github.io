@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="760" viewBox="0 0 1500 760" role="img" aria-labelledby="title desc">
+  <title id="title">SSH API 隧道故障链路</title>
+  <desc id="desc">展示韩国 Kubernetes API 隧道的正常路径、故障现象、修复和预防。</desc>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#64748b"/></marker></defs>
+  <rect width="1500" height="760" rx="28" fill="#f8fafc"/>
+  <text x="750" y="58" text-anchor="middle" font-family="sans-serif" font-size="34" font-weight="700" fill="#0f172a">SSH 隧道断开：为什么 API、备份和证书一起失败？</text>
+  <text x="100" y="118" font-family="sans-serif" font-size="24" font-weight="700" fill="#334155">正常链路</text>
+  <g font-family="sans-serif">
+    <rect x="90" y="150" width="250" height="110" rx="18" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+    <text x="215" y="195" text-anchor="middle" font-size="22" font-weight="700" fill="#1e40af">Jenkins / kubectl</text>
+    <text x="215" y="230" text-anchor="middle" font-size="19" fill="#1e3a8a">访问本地 16443</text>
+    <path d="M340 205H470" stroke="#64748b" stroke-width="4" marker-end="url(#a)"/>
+    <rect x="480" y="150" width="250" height="110" rx="18" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2"/>
+    <text x="605" y="195" text-anchor="middle" font-size="22" font-weight="700" fill="#0f766e">ssh-proxy</text>
+    <text x="605" y="230" text-anchor="middle" font-size="19" fill="#115e59">本地端口转发</text>
+    <path d="M730 205H860" stroke="#64748b" stroke-width="4" marker-end="url(#a)"/>
+    <rect x="870" y="150" width="250" height="110" rx="18" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+    <text x="995" y="195" text-anchor="middle" font-size="22" font-weight="700" fill="#92400e">SSH 跳板 / 韩国主机</text>
+    <text x="995" y="230" text-anchor="middle" font-size="19" fill="#78350f">转发到 127.0.0.1</text>
+    <path d="M1120 205H1250" stroke="#64748b" stroke-width="4" marker-end="url(#a)"/>
+    <rect x="1260" y="150" width="170" height="110" rx="18" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+    <text x="1345" y="195" text-anchor="middle" font-size="21" font-weight="700" fill="#166534">API Server</text>
+    <text x="1345" y="230" text-anchor="middle" font-size="19" fill="#166534">:6443</text>
+
+    <rect x="90" y="320" width="410" height="250" rx="20" fill="#fff1f2" stroke="#fb7185" stroke-width="2"/>
+    <text x="295" y="365" text-anchor="middle" font-size="25" font-weight="700" fill="#9f1239">现象</text>
+    <text x="130" y="415" font-size="20" fill="#881337">• ssh-proxy CrashLoopBackOff</text>
+    <text x="130" y="455" font-size="20" fill="#881337">• hanguo-home API not ready</text>
+    <text x="130" y="495" font-size="20" fill="#881337">• 备份误报 CronJob not found</text>
+    <text x="130" y="535" font-size="20" fill="#881337">• 证书无法跨集群同步</text>
+
+    <rect x="545" y="320" width="410" height="250" rx="20" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+    <text x="750" y="365" text-anchor="middle" font-size="25" font-weight="700" fill="#1d4ed8">如何修复</text>
+    <text x="585" y="415" font-size="20" fill="#1e3a8a">1. 分别测试跳板与目标 SSH</text>
+    <text x="585" y="455" font-size="20" fill="#1e3a8a">2. 目标恢复后重建 ssh-proxy</text>
+    <text x="585" y="495" font-size="20" fill="#1e3a8a">3. 验证 API /readyz</text>
+    <text x="585" y="535" font-size="20" fill="#1e3a8a">4. 再重跑证书和备份任务</text>
+
+    <rect x="1000" y="320" width="430" height="250" rx="20" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+    <text x="1215" y="365" text-anchor="middle" font-size="25" font-weight="700" fill="#047857">如何避免</text>
+    <text x="1040" y="415" font-size="20" fill="#065f46">• 隧道增加 ServerAliveInterval</text>
+    <text x="1040" y="455" font-size="20" fill="#065f46">• readiness 检查真实转发端口</text>
+    <text x="1040" y="495" font-size="20" fill="#065f46">• API 不可达与资源不存在分开告警</text>
+    <text x="1040" y="535" font-size="20" fill="#065f46">• 准备直连或第二跳板回退路径</text>
+  </g>
+  <rect x="90" y="620" width="1340" height="82" rx="18" fill="#fef3c7"/>
+  <text x="760" y="670" text-anchor="middle" font-family="sans-serif" font-size="23" font-weight="700" fill="#92400e">不要在 API 不可达时把 kubectl 的查询失败解释为“资源不存在”</text>
+</svg>

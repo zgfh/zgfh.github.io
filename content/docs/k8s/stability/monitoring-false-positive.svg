@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="850" viewBox="0 0 1500 850" role="img" aria-labelledby="title desc">
+  <title id="title">Uptime Kuma 与 Jenkins 历史状态误报</title>
+  <desc id="desc">展示两类误报的现象、原因、修复和避免方式。</desc>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#64748b"/></marker></defs>
+  <rect width="1500" height="850" rx="28" fill="#f8fafc"/>
+  <text x="750" y="58" text-anchor="middle" font-family="sans-serif" font-size="34" font-weight="700" fill="#0f172a">服务已经停用或故障早已过去，为什么每天还在报警？</text>
+  <g font-family="sans-serif">
+    <text x="90" y="120" font-size="27" font-weight="700" fill="#7c3aed">问题 A：Uptime Kuma 停用监控的旧心跳</text>
+    <rect x="90" y="150" width="300" height="160" rx="18" fill="#fff1f2" stroke="#fb7185" stroke-width="2"/>
+    <text x="240" y="195" text-anchor="middle" font-size="23" font-weight="700" fill="#9f1239">现象</text>
+    <text x="125" y="240" font-size="19" fill="#881337">Langfuse 已停用</text>
+    <text x="125" y="275" font-size="19" fill="#881337">仍报告 8 月的 down</text>
+    <path d="M390 230H480" stroke="#64748b" stroke-width="4" marker-end="url(#a)"/>
+    <rect x="490" y="150" width="300" height="160" rx="18" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <text x="640" y="195" text-anchor="middle" font-size="23" font-weight="700" fill="#9a3412">原因</text>
+    <text x="525" y="240" font-size="19" fill="#7c2d12">公开状态页保留旧心跳</text>
+    <text x="525" y="275" font-size="19" fill="#7c2d12">但不返回 active 字段</text>
+    <path d="M790 230H880" stroke="#64748b" stroke-width="4" marker-end="url(#a)"/>
+    <rect x="890" y="150" width="240" height="160" rx="18" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+    <text x="1010" y="195" text-anchor="middle" font-size="23" font-weight="700" fill="#1d4ed8">修复</text>
+    <text x="925" y="240" font-size="19" fill="#1e3a8a">超过 6 小时</text>
+    <text x="925" y="275" font-size="19" fill="#1e3a8a">无新心跳则跳过</text>
+    <path d="M1130 230H1220" stroke="#64748b" stroke-width="4" marker-end="url(#a)"/>
+    <rect x="1230" y="150" width="200" height="160" rx="18" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+    <text x="1330" y="195" text-anchor="middle" font-size="23" font-weight="700" fill="#047857">避免</text>
+    <text x="1330" y="240" text-anchor="middle" font-size="18" fill="#065f46">改用鉴权 API</text>
+    <text x="1330" y="275" text-anchor="middle" font-size="18" fill="#065f46">直接读取 active</text>
+
+    <line x1="90" y1="370" x2="1430" y2="370" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="90" y="430" font-size="27" font-weight="700" fill="#0f766e">问题 B：Jenkins 数月前的最后一次失败</text>
+    <rect x="90" y="460" width="300" height="160" rx="18" fill="#fff1f2" stroke="#fb7185" stroke-width="2"/>
+    <text x="240" y="505" text-anchor="middle" font-size="23" font-weight="700" fill="#9f1239">现象</text>
+    <text x="125" y="550" font-size="19" fill="#881337">3 月停止构建的 Job</text>
+    <text x="125" y="585" font-size="19" fill="#881337">12 月仍每天告警</text>
+    <path d="M390 540H480" stroke="#64748b" stroke-width="4" marker-end="url(#a)"/>
+    <rect x="490" y="460" width="300" height="160" rx="18" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <text x="640" y="505" text-anchor="middle" font-size="23" font-weight="700" fill="#9a3412">原因</text>
+    <text x="525" y="550" font-size="19" fill="#7c2d12">只检查 last result</text>
+    <text x="525" y="585" font-size="19" fill="#7c2d12">没有构建时间窗口</text>
+    <path d="M790 540H880" stroke="#64748b" stroke-width="4" marker-end="url(#a)"/>
+    <rect x="890" y="460" width="240" height="160" rx="18" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+    <text x="1010" y="505" text-anchor="middle" font-size="23" font-weight="700" fill="#1d4ed8">修复</text>
+    <text x="925" y="550" font-size="19" fill="#1e3a8a">只报告最近 24h</text>
+    <text x="925" y="585" font-size="19" fill="#1e3a8a">结束的异常构建</text>
+    <path d="M1130 540H1220" stroke="#64748b" stroke-width="4" marker-end="url(#a)"/>
+    <rect x="1230" y="460" width="200" height="160" rx="18" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+    <text x="1330" y="505" text-anchor="middle" font-size="23" font-weight="700" fill="#047857">避免</text>
+    <text x="1330" y="550" text-anchor="middle" font-size="18" fill="#065f46">停用任务归档</text>
+    <text x="1330" y="585" text-anchor="middle" font-size="18" fill="#065f46">告警包含时间</text>
+  </g>
+  <rect x="90" y="680" width="1340" height="105" rx="20" fill="#0f172a"/>
+  <text x="750" y="722" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#cbd5e1">巡检判断必须包含两个维度</text>
+  <text x="750" y="760" text-anchor="middle" font-family="sans-serif" font-size="25" font-weight="700" fill="#5eead4">状态（up/down/success/failure） + 新鲜度（什么时候产生）</text>
+</svg>

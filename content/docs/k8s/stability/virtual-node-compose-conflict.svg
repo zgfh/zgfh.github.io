@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="790" viewBox="0 0 1500 790" role="img" aria-labelledby="title desc">
+  <title id="title">虚拟节点恢复后的 Compose 端口冲突</title>
+  <desc id="desc">展示现象、原因、修复和预防措施。</desc>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#64748b"/></marker></defs>
+  <rect width="1500" height="790" rx="28" fill="#f8fafc"/>
+  <text x="750" y="58" text-anchor="middle" font-family="sans-serif" font-size="34" font-weight="700" fill="#0f172a">虚拟节点恢复了，为什么 Pod 仍然 restarting？</text>
+  <g font-family="sans-serif">
+    <rect x="70" y="110" width="310" height="500" rx="20" fill="#fff1f2" stroke="#fb7185" stroke-width="2"/>
+    <text x="225" y="158" text-anchor="middle" font-size="26" font-weight="700" fill="#9f1239">现象</text>
+    <text x="105" y="210" font-size="21" fill="#881337">• Node 已恢复 Ready</text>
+    <text x="105" y="250" font-size="21" fill="#881337">• compose up 显示成功</text>
+    <text x="105" y="290" font-size="21" fill="#881337">• 新 Pod 仍 restarting</text>
+    <rect x="105" y="335" width="240" height="92" rx="14" fill="#fecdd3"/>
+    <text x="225" y="372" text-anchor="middle" font-size="19" fill="#9f1239">listen tcp :80/:443</text>
+    <text x="225" y="402" text-anchor="middle" font-size="19" font-weight="700" fill="#9f1239">address already in use</text>
+    <text x="105" y="480" font-size="20" fill="#881337">ss-server：0/7</text>
+    <text x="105" y="520" font-size="20" fill="#881337">kcptun-client：0/2</text>
+
+    <rect x="410" y="110" width="310" height="500" rx="20" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <text x="565" y="158" text-anchor="middle" font-size="26" font-weight="700" fill="#9a3412">原因</text>
+    <rect x="445" y="205" width="240" height="95" rx="14" fill="#fed7aa"/>
+    <text x="565" y="242" text-anchor="middle" font-size="20" fill="#9a3412">旧 Pod 已被驱逐</text>
+    <text x="565" y="274" text-anchor="middle" font-size="20" fill="#9a3412">远端 Compose 仍存活</text>
+    <path d="M565 300V350" stroke="#64748b" stroke-width="3" marker-end="url(#a)"/>
+    <rect x="445" y="360" width="240" height="95" rx="14" fill="#fed7aa"/>
+    <text x="565" y="397" text-anchor="middle" font-size="20" fill="#9a3412">新 Pod 创建 Compose</text>
+    <text x="565" y="429" text-anchor="middle" font-size="20" fill="#9a3412">使用相同 hostNetwork</text>
+    <path d="M565 455V500" stroke="#64748b" stroke-width="3" marker-end="url(#a)"/>
+    <text x="565" y="545" text-anchor="middle" font-size="22" font-weight="700" fill="#c2410c">两套容器争抢同一端口</text>
+
+    <rect x="750" y="110" width="310" height="500" rx="20" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+    <text x="905" y="158" text-anchor="middle" font-size="26" font-weight="700" fill="#1d4ed8">如何修复</text>
+    <text x="785" y="215" font-size="20" fill="#1e3a8a">1. 对照 K8s Pod UID</text>
+    <text x="785" y="255" font-size="20" fill="#1e3a8a">2. 找出远端旧目录</text>
+    <text x="785" y="295" font-size="20" fill="#1e3a8a">3. 检查旧/新容器状态</text>
+    <rect x="785" y="330" width="240" height="100" rx="14" fill="#dbeafe"/>
+    <text x="905" y="370" text-anchor="middle" font-size="19" fill="#1e40af">cd &lt;旧 Pod 目录&gt;</text>
+    <text x="905" y="402" text-anchor="middle" font-size="19" font-weight="700" fill="#1e40af">docker compose down</text>
+    <text x="785" y="475" font-size="20" fill="#1e3a8a">4. 等待新容器自动重启</text>
+    <text x="785" y="515" font-size="20" fill="#1e3a8a">5. 验证端口和 Ready 数</text>
+
+    <rect x="1090" y="110" width="340" height="500" rx="20" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+    <text x="1260" y="158" text-anchor="middle" font-size="26" font-weight="700" fill="#047857">如何避免</text>
+    <text x="1125" y="215" font-size="20" fill="#065f46">• Compose 添加 Pod UID 标签</text>
+    <text x="1125" y="255" font-size="20" fill="#065f46">• 恢复后自动做孤儿对账</text>
+    <text x="1125" y="295" font-size="20" fill="#065f46">• 创建前检查端口占用</text>
+    <text x="1125" y="335" font-size="20" fill="#065f46">• DeletePod 失败进入重试队列</text>
+    <text x="1125" y="375" font-size="20" fill="#065f46">• 监控远端 Compose 数量</text>
+    <rect x="1125" y="430" width="270" height="105" rx="14" fill="#d1fae5"/>
+    <text x="1260" y="470" text-anchor="middle" font-size="19" fill="#065f46">K8s 期望 Pod 集合</text>
+    <text x="1260" y="502" text-anchor="middle" font-size="19" font-weight="700" fill="#065f46">应等于远端 Compose 集合</text>
+  </g>
+  <rect x="70" y="650" width="1360" height="90" rx="18" fill="#0f172a"/>
+  <text x="750" y="688" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#cbd5e1">关键判断</text>
+  <text x="750" y="720" text-anchor="middle" font-family="sans-serif" font-size="23" font-weight="700" fill="#5eead4">“compose up succeeded” 只代表命令成功，不代表容器健康或端口可用</text>
+</svg>
