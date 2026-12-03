@@ -2235,6 +2235,26 @@
     "url2": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
   },
   {
+    "date": "2026-12-02",
+    "kind": "发布",
+    "name": "Gemini 4 Live",
+    "note": "Google 在 Gemini Live API 发布 gemini-4-live：将快速默认对话与更深层后台推理统一到同一端点，省略 thinking_level（或设为 MINIMAL）时首字音频延迟比 Gemini 3.8 Live 快 3 倍以上，设为 LOW/MEDIUM/HIGH 可进行多步推理与异步工具调用；新增 2,000+ 预设音色库、面向 Tier 3 项目的音色复制、Proactive Video、会话中 send_context_update 与升级的电话 VAD，token 定价与 Gemini 3.8 Live 一致。",
+    "org": "Google",
+    "source": "官方发布说明",
+    "stage": "Gemini Live API",
+    "url": "https://aistudio.google.com/docs/changelog#12-02-2026"
+  },
+  {
+    "date": "2026-12-02",
+    "kind": "发布",
+    "name": "Gemini 4 Live Translate",
+    "note": "Google 在 Gemini Live API 发布 gemini-4-live-translate：面向实时语音到语音翻译，支持 70 多种语言、超过 4,900 个语言对，首次响应等待时间相比 Gemini 3.5 同类能力约缩短一半。",
+    "org": "Google",
+    "source": "官方发布说明",
+    "stage": "Gemini Live API",
+    "url": "https://aistudio.google.com/docs/changelog#12-02-2026"
+  },
+  {
     "date": "2026-11-18",
     "kind": "发布",
     "name": "Gemini 4 Neon",
