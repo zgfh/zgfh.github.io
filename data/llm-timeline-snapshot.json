@@ -628,6 +628,17 @@
     "url": "https://qwen.ai/research"
   },
   {
+    "date": "2026-12-03",
+    "kind": "开放权重",
+    "name": "Qwen4-35B-A3B",
+    "note": "通义千问 Qwen4 开源系列首个模型：35B 总参数、每词元 3B 激活（另含 20B n-gram 嵌入与 2B MTP），线性注意力与稀疏注意力混合架构，原生 1,048,576 词元上下文，Apache 2.0 开放权重；随后以 qwen4-35b-a3b 在百炼与 Qwen Cloud 提供 API。",
+    "org": "Alibaba",
+    "source": "官方模型卡",
+    "stage": "开放权重（Hugging Face）；API 随后上架百炼",
+    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+    "url2": "https://help.aliyun.com/zh/model-studio/newly-released-models#region-5-2026-12-04-qwen4-35b-a3b"
+  },
+  {
     "date": "2026-11-16",
     "kind": "开放 API",
     "name": "Qwen4-Max",
@@ -3426,6 +3437,17 @@
     "source": "官方原文",
     "stage": "正式发布 · API",
     "url": "https://www.minimax.io/blog/minimax-m31f"
+  },
+  {
+    "date": "2026-12-03",
+    "kind": "发布",
+    "name": "MiniMax-M4",
+    "note": "MiniMax 发布 MiniMax-M4：原生多模态 MoE 模型，2.74T 总参数、每词元 66B 激活、1M 词元上下文，引入 MiniMax Sparse Attention 2（MSA2）与 MFlashKV（可将运行时 KV 缓存卸载至 SSD），并用多教师 on-policy 蒸馏整合专项模型能力；发布时已可通过 API 调用（Anthropic 兼容端点），官方模型仓表示权重将随后开放。",
+    "org": "MiniMax",
+    "source": "官方模型仓库与技术报告",
+    "stage": "API 可用，权重待开放",
+    "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+    "url2": "https://platform.minimax.io/docs/guides/text-generation"
   },
   {
     "date": "2025-01-15",
