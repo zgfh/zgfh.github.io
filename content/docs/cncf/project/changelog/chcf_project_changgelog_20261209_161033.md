@@ -1,0 +1,125 @@
+---
+title: 'Release Note Changelog 20261209_161033'
+date: 2026-12-09T16:10:33+0800
+---
+
+# Release Note Changelog (20261209_161033)
+
+本次共新增 29 个 release note 文件：
+
+- 项目: kubernetes/kubernetes
+  - 版本: v1.37.4
+  - 文件: [kubernetes/kubernetes/v1.37.4]({{< relref "../kubernetes/releasenote/kubernetes_v1.37.4_release_note.md" >}})
+
+- 项目: kubernetes/kubernetes
+  - 版本: v1.36.8
+  - 文件: [kubernetes/kubernetes/v1.36.8]({{< relref "../kubernetes/releasenote/kubernetes_v1.36.8_release_note.md" >}})
+
+- 项目: kubernetes/kubernetes
+  - 版本: v1.35.12
+  - 文件: [kubernetes/kubernetes/v1.35.12]({{< relref "../kubernetes/releasenote/kubernetes_v1.35.12_release_note.md" >}})
+
+- 项目: kubernetes/kubernetes
+  - 版本: v1.37.3
+  - 文件: [kubernetes/kubernetes/v1.37.3]({{< relref "../kubernetes/releasenote/kubernetes_v1.37.3_release_note.md" >}})
+
+- 项目: kubernetes/kubernetes
+  - 版本: v1.36.7
+  - 文件: [kubernetes/kubernetes/v1.36.7]({{< relref "../kubernetes/releasenote/kubernetes_v1.36.7_release_note.md" >}})
+
+- 项目: kubernetes/kubernetes
+  - 版本: v1.35.11
+  - 文件: [kubernetes/kubernetes/v1.35.11]({{< relref "../kubernetes/releasenote/kubernetes_v1.35.11_release_note.md" >}})
+
+- 项目: containerd/containerd
+  - 版本: v2.4.3
+  - 文件: [containerd/containerd/v2.4.3]({{< relref "../containerd/releasenote/containerd_v2.4.3_release_note.md" >}})
+
+- 项目: containerd/containerd
+  - 版本: v2.3.8
+  - 文件: [containerd/containerd/v2.3.8]({{< relref "../containerd/releasenote/containerd_v2.3.8_release_note.md" >}})
+
+- 项目: containerd/nerdctl
+  - 版本: v2.4.3
+  - 文件: [containerd/nerdctl/v2.4.3]({{< relref "../nerdctl/releasenote/nerdctl_v2.4.3_release_note.md" >}})
+
+- 项目: containers/podman
+  - 版本: v6.2.1
+  - 文件: [containers/podman/v6.2.1]({{< relref "../podman/releasenote/podman_v6.2.1_release_note.md" >}})
+
+- 项目: containers/podman
+  - 版本: v5.8.11
+  - 文件: [containers/podman/v5.8.11]({{< relref "../podman/releasenote/podman_v5.8.11_release_note.md" >}})
+
+- 项目: cilium/cilium
+  - 版本: v1.21.0-pre.5
+  - 文件: [cilium/cilium/v1.21.0-pre.5]({{< relref "../cilium/releasenote/cilium_v1.21.0-pre.5_release_note.md" >}})
+
+- 项目: karmada-io/karmada
+  - 版本: v1.19.2
+  - 文件: [karmada-io/karmada/v1.19.2]({{< relref "../karmada/releasenote/karmada_v1.19.2_release_note.md" >}})
+
+- 项目: karmada-io/karmada
+  - 版本: v1.18.5
+  - 文件: [karmada-io/karmada/v1.18.5]({{< relref "../karmada/releasenote/karmada_v1.18.5_release_note.md" >}})
+
+- 项目: karmada-io/karmada
+  - 版本: v1.17.8
+  - 文件: [karmada-io/karmada/v1.17.8]({{< relref "../karmada/releasenote/karmada_v1.17.8_release_note.md" >}})
+
+- 项目: prometheus/prometheus
+  - 版本: v3.13.6
+  - 文件: [prometheus/prometheus/v3.13.6]({{< relref "../prometheus/releasenote/prometheus_v3.13.6_release_note.md" >}})
+
+- 项目: argoproj/argo-cd
+  - 版本: v3.6.4
+  - 文件: [argoproj/argo-cd/v3.6.4]({{< relref "../argo-cd/releasenote/argo-cd_v3.6.4_release_note.md" >}})
+
+- 项目: argoproj/argo-cd
+  - 版本: v3.5.10
+  - 文件: [argoproj/argo-cd/v3.5.10]({{< relref "../argo-cd/releasenote/argo-cd_v3.5.10_release_note.md" >}})
+
+- 项目: argoproj/argo-cd
+  - 版本: v3.4.16
+  - 文件: [argoproj/argo-cd/v3.4.16]({{< relref "../argo-cd/releasenote/argo-cd_v3.4.16_release_note.md" >}})
+
+- 项目: argoproj/argo-cd
+  - 版本: v3.6.3
+  - 文件: [argoproj/argo-cd/v3.6.3]({{< relref "../argo-cd/releasenote/argo-cd_v3.6.3_release_note.md" >}})
+
+- 项目: argoproj/argo-cd
+  - 版本: v3.5.9
+  - 文件: [argoproj/argo-cd/v3.5.9]({{< relref "../argo-cd/releasenote/argo-cd_v3.5.9_release_note.md" >}})
+
+- 项目: argoproj/argo-cd
+  - 版本: v3.4.15
+  - 文件: [argoproj/argo-cd/v3.4.15]({{< relref "../argo-cd/releasenote/argo-cd_v3.4.15_release_note.md" >}})
+
+- 项目: helm/helm
+  - 版本: v4.3.3
+  - 文件: [helm/helm/v4.3.3]({{< relref "../helm/releasenote/helm_v4.3.3_release_note.md" >}})
+
+- 项目: helm/helm
+  - 版本: v3.22.2
+  - 文件: [helm/helm/v3.22.2]({{< relref "../helm/releasenote/helm_v3.22.2_release_note.md" >}})
+
+- 项目: jenkinsci/jenkins
+  - 版本: jenkins-2.594
+  - 文件: [jenkinsci/jenkins/jenkins-2.594]({{< relref "../jenkins/releasenote/jenkins_jenkins-2.594_release_note.md" >}})
+
+- 项目: jenkinsci/jenkins
+  - 版本: jenkins-2.593
+  - 文件: [jenkinsci/jenkins/jenkins-2.593]({{< relref "../jenkins/releasenote/jenkins_jenkins-2.593_release_note.md" >}})
+
+- 项目: jenkinsci/jenkins
+  - 版本: jenkins-2.580.3
+  - 文件: [jenkinsci/jenkins/jenkins-2.580.3]({{< relref "../jenkins/releasenote/jenkins_jenkins-2.580.3_release_note.md" >}})
+
+- 项目: jenkinsci/jenkins
+  - 版本: jenkins-2.592
+  - 文件: [jenkinsci/jenkins/jenkins-2.592]({{< relref "../jenkins/releasenote/jenkins_jenkins-2.592_release_note.md" >}})
+
+- 项目: volcano-sh/volcano
+  - 版本: v1.16.1
+  - 文件: [volcano-sh/volcano/v1.16.1]({{< relref "../volcano/releasenote/volcano_v1.16.1_release_note.md" >}})
+
