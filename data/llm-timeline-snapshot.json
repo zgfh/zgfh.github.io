@@ -572,6 +572,17 @@
     "url": "https://qwen.ai/blog?id=qwen3.7&locale=en"
   },
   {
+    "date": "2026-06-01",
+    "kind": "开放 API",
+    "name": "Qwen3.7-Plus",
+    "note": "阿里云百炼上架 qwen3.7-plus 与 2026-05-26 快照，支持文本生成、推理和视觉理解。12 月 8 日更新日志中的全球部署仍对应同一快照，不是新模型版本。",
+    "org": "Alibaba",
+    "source": "阿里云百炼模型上架与更新",
+    "stage": "百炼 API 上架",
+    "url": "https://help.aliyun.com/zh/model-studio/newly-released-models#:~:text=qwen3.7-plus-2026-05-26",
+    "url2": "https://help.aliyun.com/zh/model-studio/qwen3-7-plus"
+  },
+  {
     "date": "2026-08-12",
     "kind": "开放权重",
     "name": "Qwen3.8-2.4T-A95B",
@@ -637,6 +648,17 @@
     "stage": "开放权重（Hugging Face）；API 随后上架百炼",
     "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
     "url2": "https://help.aliyun.com/zh/model-studio/newly-released-models#region-5-2026-12-04-qwen4-35b-a3b"
+  },
+  {
+    "date": "2026-12-04",
+    "kind": "开放 API",
+    "name": "Qwen4-35B-A3B",
+    "note": "阿里云百炼上架 qwen4-35b-a3b，提供文本生成、视觉理解和深度思考，支持 100 万词元上下文。此条记录 API 上架，不重复计算权重开放。",
+    "org": "Alibaba",
+    "source": "阿里云百炼模型上架与更新",
+    "stage": "百炼 API 上架",
+    "url": "https://help.aliyun.com/zh/model-studio/newly-released-models#:~:text=qwen4-35b-a3b",
+    "url2": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
   },
   {
     "date": "2026-11-16",
@@ -3060,6 +3082,17 @@
     "url": "https://research.meta.ai/blog/muse-ember"
   },
   {
+    "date": "2026-12-08",
+    "kind": "开放 API",
+    "name": "Muse Ember 1.1",
+    "note": "Meta 在 Muse Code 和 Meta Model API 上线 muse-ember-1.1，面向高频编程和智能体任务，支持原生多模态与 100 万词元上下文。常规定价为每百万词元输入 0.07 美元、输出 0.35 美元。",
+    "org": "Meta",
+    "source": "Meta AI Research 官方发布",
+    "stage": "Meta Model API 与 Muse Code",
+    "url": "https://research.meta.ai/blog/muse-ember-1-1",
+    "url2": "https://dev.meta.ai/models/muse-ember"
+  },
+  {
     "date": "2026-08-10",
     "kind": "开放权重",
     "name": "Muse Glimmer",
@@ -4774,6 +4807,17 @@
     "url": "https://github.com/OpenBMB/MiniCPM"
   },
   {
+    "date": "2026-12-03",
+    "kind": "开放权重",
+    "name": "MiniCPM5-15B-A2.5B",
+    "note": "OpenBMB 正式发布面向端侧智能体的稀疏 MoE 语言模型，总参数 150 亿、每个词元激活 25 亿，开放 BF16 权重，采用 Apache 2.0 许可。日期按官方发布日志，不采用仓库预先上传权重的时间。",
+    "org": "OpenBMB",
+    "source": "OpenBMB 官方模型卡",
+    "stage": "正式版 BF16 权重",
+    "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+    "url2": "https://github.com/OpenBMB/MiniCPM#-changelog"
+  },
+  {
     "date": "2026-05-19",
     "kind": "开放权重",
     "name": "MiniCPM5-1B",
@@ -5711,6 +5755,17 @@
     "url2": "https://autoclaw.z.ai/en/blog/model/GLM-5.4/"
   },
   {
+    "date": "2026-12-02",
+    "kind": "开放 API",
+    "name": "GLM-5.4",
+    "note": "智谱面向开发者开放 glm-5.4 API，支持文本和图像输入、1M 上下文；这与 11 月 23 日面向 GLM Coding Plan 的开放是不同阶段，不代表开放模型权重。",
+    "org": "Z.ai",
+    "source": "智谱官方模型 API 文档",
+    "stage": "通用 API 上线",
+    "url": "https://docs.z.ai/guides/llm/glm-5.4",
+    "url2": "https://mistral.ai/news/glm-5-4/"
+  },
+  {
     "date": "2026-04-02",
     "kind": "发布",
     "name": "GLM-5V-Turbo",
@@ -6432,6 +6487,17 @@
     "source": "研究论文",
     "url": "https://arxiv.org/abs/2604.20796",
     "url2": "https://huggingface.co/inclusionAI/LLaDA2.0-Uni"
+  },
+  {
+    "date": "2026-12-07",
+    "kind": "开放权重",
+    "name": "Ling-3.2-flash",
+    "note": "蚂蚁 inclusionAI 开放原生多模态 MoE 模型权重，5600 亿总参数、250 亿激活参数，支持文本、图像、视频输入及 100 万词元上下文，采用 MIT 许可。",
+    "org": "蚂蚁集团",
+    "source": "蚂蚁 inclusionAI 官方模型卡",
+    "stage": "FP8 权重",
+    "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+    "url2": "https://huggingface.co/inclusionAI/Ling-3.2-flash/commit/98c961533524ae1221a825e739409c1e1f7400b5"
   },
   {
     "date": "2025-05-10",
