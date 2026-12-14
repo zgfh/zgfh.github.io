@@ -1773,6 +1773,16 @@
     "url": "https://api-docs.deepseek.com/news/news261017/"
   },
   {
+    "date": "2026-12-14",
+    "kind": "版本更新",
+    "name": "DeepSeek-V4.1-Flash-1214",
+    "note": "DeepSeek 将 V4.1 Flash 升级至 V4.1-Flash-1214（英伟达与昇腾 950DT GPU 联合训练），网页端、App 与 API 同步切换，仍以 deepseek-flash 调用、价格与方式不变；相比 1017 版在 Terminal Bench 4.1（61.1）、Terminal Bench Science（46.5）、OSWorld V2.1（83.3）等提升，并强化自主电脑操作（Computer Use）与并行工具调用以缩短端到端耗时。",
+    "org": "DeepSeek",
+    "source": "官方更新日志",
+    "stage": "模型快照更新 · 网页/App/API 同步上线",
+    "url": "https://api-docs.deepseek.com/updates/#deepseek-v41-flash-1214-update"
+  },
+  {
     "date": "2024-03-11",
     "kind": "开放权重",
     "name": "DeepSeek-VL",
