@@ -2328,6 +2328,26 @@
     "url": "https://aistudio.google.com/docs/changelog#11-18-2026"
   },
   {
+    "date": "2026-12-16",
+    "kind": "发布",
+    "name": "Gemini Live 1",
+    "note": "Google 将 gemini-live-1 转为普遍可用（GA）：面向生产环境的实时对话音视频模型，免费层与付费层均可用，支持 Live Interactions API（WebRTC/WebSocket）与 BidiGenerateContent（WebSocket）；具备更强的多步工具完成、后台推理时的语音朗读与长多轮会话音色稳定，覆盖 70+ 语言与 2,000+ 预设音色。既有 gemini-4-live 继续可用且未公布下线日期；同日另发布全双工模型 Gemini Live Duplex 1（v1beta）。",
+    "org": "Google",
+    "source": "官方发布说明",
+    "stage": "Gemini Live API（含 Live Interactions API）",
+    "url": "https://aistudio.google.com/docs/changelog#12-16-2026"
+  },
+  {
+    "date": "2026-12-16",
+    "kind": "发布",
+    "name": "Gemini Live Duplex 1",
+    "note": "Google 发布 gemini-live-duplex-1（v1beta）：全双工实时对话模型，仅通过 Live Interactions API（WebRTC 与 WebSocket）提供，免费层与付费层均可用但并发会话有分层上限、不适用常驻在线应用；可同时聆听、观看 1 FPS 摄像头或屏幕视频、异步思考并在同一时间线上连续发声，支持自然附和与平滑打断。",
+    "org": "Google",
+    "source": "官方发布说明",
+    "stage": "Gemini Live API（Live Interactions API，v1beta）",
+    "url": "https://aistudio.google.com/docs/changelog#12-16-2026"
+  },
+  {
     "date": "2026-07-30",
     "kind": "预览",
     "name": "Gemini Robotics ER 2",
