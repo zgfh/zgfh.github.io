@@ -1332,6 +1332,26 @@
     "url2": "https://huggingface.co/bigscience/bloomz"
   },
   {
+    "date": "2026-12-15",
+    "kind": "发布",
+    "name": "Coze-2.2-Turbo",
+    "note": "字节跳动在火山方舟上线 coze-2-2-turbo-261215：Coze 系列首款模型，面向企业生产场景增强，在 Coding 与 Agent 两条主线同步提升并进一步增强 Token 效率，已在全栈开发、游戏开发、芯片开发等工程场景与通用办公、营销类 Agent 场景验证；思考强度与图片 detail 采用新的默认档位规则。",
+    "org": "ByteDance",
+    "source": "火山引擎方舟发布公告",
+    "stage": "火山方舟 API",
+    "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-release-announcement#202612"
+  },
+  {
+    "date": "2026-12-15",
+    "kind": "发布",
+    "name": "Doubao-Seed-2.2-Turbo",
+    "note": "字节跳动在火山方舟上线 Doubao-Seed-2.2-Turbo（模型 ID doubao-seed-2-2-turbo-261215）：Seed 系列新一代深度思考模型，升级通用 Agent、办公与知识工作、多模态理解，具备稳定的任务规划与工具调用能力，可端到端完成信息调研、数据分析与长文档交付，并优化推理效率与单位任务成本；思考强度与图片 detail 采用新的默认档位规则。",
+    "org": "ByteDance",
+    "source": "火山引擎方舟发布公告",
+    "stage": "火山方舟 API",
+    "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-release-announcement#202612"
+  },
+  {
     "date": "2026-11",
     "kind": "版本更新",
     "name": "Doubao-Seed-Evolving",
