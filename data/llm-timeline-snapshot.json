@@ -3152,6 +3152,16 @@
     "url": "https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model"
   },
   {
+    "date": "2026-12-17",
+    "kind": "开放 API",
+    "name": "Muse Realtime Voice",
+    "note": "Meta 通过 Meta Model API 向开发者开放 Muse Realtime Voice（模型 ID muse-realtime-voice-1.0）：语音到语音的实时对话模型，此前用于驱动 Muse 助手；响应快、推理层级轻，提供 200+ 预设音色并可调人格与风格，可在对话进行中将推理与工具调用交给 Muse 模型或开发者自有 agent；权重不开放，按连接会话时长计费。",
+    "org": "Meta",
+    "source": "Meta AI 官方发布公告",
+    "stage": "Meta Model API（同步上线 LiveKit、Pipecat）",
+    "url": "https://research.meta.ai/blog/muse-realtime-voice"
+  },
+  {
     "date": "2026-04-08",
     "kind": "发布",
     "name": "Muse Spark",
