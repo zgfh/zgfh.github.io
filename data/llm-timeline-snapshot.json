@@ -2328,6 +2328,16 @@
     "url": "https://aistudio.google.com/docs/changelog#11-18-2026"
   },
   {
+    "date": "2026-12-18",
+    "kind": "发布",
+    "name": "Gemini Helium",
+    "note": "Google 发布 gemini-helium 并普遍可用（GA），接替 gemini-4-hydrogen：在 Google AI Studio 与 Gemini API（Interactions API 与 generateContent）的免费层与付费层均可使用，同时上线 Google Cloud；面向高吞吐负载、并行子代理与复杂日常任务，默认思考档位下以少于 Hydrogen 40% 以上的输出词元达到同等顶级智能，并新增 minimal 思考档位（共五档）；定价每百万词元输入 1.50、输出 7.50 美元。",
+    "org": "Google",
+    "source": "官方发布说明",
+    "stage": "Gemini API（Interactions / generateContent）与 AI Studio",
+    "url": "https://aistudio.google.com/docs/changelog#12-18-2026"
+  },
+  {
     "date": "2026-12-16",
     "kind": "发布",
     "name": "Gemini Live 1",
@@ -3150,6 +3160,16 @@
     "org": "Meta",
     "source": "Meta 发布公告",
     "url": "https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model"
+  },
+  {
+    "date": "2026-12-18",
+    "kind": "开放权重",
+    "name": "Muse Glimmer 1.5",
+    "note": "Meta 发布 Muse Glimmer 1.5：沿用原版 Muse Glimmer 的 30B 稠密多模态架构，以 Apache 2.0 开放权重，可在受支持的 Mac 或配备单张消费级 GPU 的 PC 上本地运行；官方称其在 Agentic 与编码任务上达到此前需数千亿参数模型才能实现的性能，相较 Glimmer 1.0 是一次大幅跃升。",
+    "org": "Meta",
+    "source": "Meta AI 官方发布公告",
+    "stage": "开放权重（本地部署）",
+    "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
   },
   {
     "date": "2026-12-17",
@@ -4656,6 +4676,17 @@
     "org": "OpenAI",
     "source": "OpenAI API 更新记录",
     "url": "https://developers.openai.com/api/docs/changelog"
+  },
+  {
+    "date": "2026-12-18",
+    "kind": "发布",
+    "name": "GPT-Live-1.2",
+    "note": "OpenAI 发布 GPT-Live-1.2：其最智能、声音最自然的语音模型，首次在 GPT-Live 家族原生支持全双工视频——在 ChatGPT 语音对话中可边听、边说、边看摄像头或共享屏幕画面，并把复杂推理交给前沿模型；开发者可通过 OpenAI API 使用（含全双工视频）。同批发布仅音频的 GPT-Live-1.2 Quip；GPT-Live-1.2 成为 Plus/Pro/Business/Enterprise 的 ChatGPT 与 Codex 默认语音模型。",
+    "org": "OpenAI",
+    "source": "官方发布公告",
+    "stage": "ChatGPT 与 OpenAI API",
+    "url": "https://openai.com/index/introducing-gpt-live-1-2",
+    "url2": "https://deploymentsafety.openai.com/gpt-live-1-2"
   },
   {
     "date": "2026-02-23",
@@ -6502,6 +6533,16 @@
     "org": "美团",
     "source": "美团 LongCat 更新日志",
     "url": "https://longcat.chat/platform/docs/zh/ChangeLog.html"
+  },
+  {
+    "date": "2026-12-18",
+    "kind": "预览",
+    "name": "LongCat-2.6-Flash-Preview",
+    "note": "美团 LongCat 开放平台上线 LongCat-2.6-Flash-Preview：定位旗艦级性能与 Flash 级速度（响应与推理更快），并深度适配 Claude Code、Hermes、OpenClaw、OpenCode、Kilo Code 等开发环境。",
+    "org": "美团",
+    "source": "美团 LongCat 更新日志",
+    "stage": "LongCat API 开放平台",
+    "url": "https://longcat.chat/platform/docs/zh/ChangeLog.html#longcat-2-6-flash-preview-%E4%B8%8A%E7%BA%BF"
   },
   {
     "date": "2025-08-29",
