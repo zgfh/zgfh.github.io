@@ -3691,6 +3691,28 @@
     "url": "https://mistral.ai/news/mistral-3/"
   },
   {
+    "date": "2026-12-17",
+    "kind": "预览",
+    "name": "Mistral 5 Flash",
+    "note": "Mistral 5 Flash 进入公开预览，422B 总参数、24.1B 激活。Mistral API 提供 mistral-5-flash（版本 ID：mistral-5-0-flash），并在 Hugging Face 以 Mistral Ecosystem Open Weight License 开放权重；支持文本和图像输入，1M token 上下文。",
+    "org": "Mistral",
+    "source": "官方 API 发布说明",
+    "stage": "公开预览 · Mistral API · 开放权重",
+    "url": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview",
+    "url2": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+  },
+  {
+    "date": "2026-12-17",
+    "kind": "预览",
+    "name": "Mistral 5 Nano",
+    "note": "Mistral 5 Nano 进入公开预览，95B 总参数、6.7B 激活。Mistral API 提供 mistral-5-nano（版本 ID：mistral-5-0-nano），并在 Hugging Face 以 Mistral Ecosystem Open Weight License 开放权重；支持文本和图像输入，1M token 上下文。",
+    "org": "Mistral",
+    "source": "官方 API 发布说明",
+    "stage": "公开预览 · Mistral API · 开放权重",
+    "url": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview",
+    "url2": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+  },
+  {
     "date": "2023-09-27",
     "kind": "开放权重",
     "name": "Mistral 7B",
@@ -4681,7 +4703,7 @@
     "date": "2026-12-18",
     "kind": "发布",
     "name": "GPT-Live-1.2",
-    "note": "OpenAI 发布 GPT-Live-1.2：其最智能、声音最自然的语音模型，首次在 GPT-Live 家族原生支持全双工视频——在 ChatGPT 语音对话中可边听、边说、边看摄像头或共享屏幕画面，并把复杂推理交给前沿模型；开发者可通过 OpenAI API 使用（含全双工视频）。同批发布仅音频的 GPT-Live-1.2 Quip；GPT-Live-1.2 成为 Plus/Pro/Business/Enterprise 的 ChatGPT 与 Codex 默认语音模型。",
+    "note": "OpenAI 发布 GPT-Live-1.2：其最智能、声音最自然的语音模型，首次在 GPT-Live 家族原生支持全双工视频。符合条件的 iOS/Android ChatGPT 语音会话可以共享摄像头或屏幕，OpenAI API 也支持全双工视频。Codex 和 Dot 通话使用该模型提供语音，不支持摄像头或屏幕共享。同期仅音频的 GPT-Live-1.2 Quip 成为 ChatGPT Free/Go 默认语音模型。",
     "org": "OpenAI",
     "source": "官方发布公告",
     "stage": "ChatGPT 与 OpenAI API",
@@ -5404,6 +5426,16 @@
     "source": "官方模型卡与权重开放公告",
     "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
     "url2": "https://thinkingmachines.ai/news/inkling-2-small/"
+  },
+  {
+    "date": "2026-12-17",
+    "kind": "发布",
+    "name": "Inkling Interaction",
+    "note": "Thinking Machines Lab 推出 Inkling 2 家族的实时交互模型 Inkling Interaction，约 410B 总参数、11.6B 激活。可同时处理语音与实时画面，并在对话中发起和协调后台任务。发布时可在 Playground 限量体验；Interaction API 仅向设计合作伙伴预览，其他开发者可加入候补名单。",
+    "org": "Thinking Machines Lab",
+    "source": "官方发布公告",
+    "stage": "Playground 限量体验 · API 合作伙伴预览",
+    "url": "https://thinkingmachines.ai/news/inkling-interaction/"
   },
   {
     "date": "2023-05-05",
