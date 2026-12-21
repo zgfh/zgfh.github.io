@@ -1,5 +1,6 @@
 ---
 title: '小米手环控制 ESP32 小车的延迟优化实录'
+draft: true
 slug: band-esp32-control-latency
 date: '2026-12-17T13:22:00+08:00'
 tags: ['ESP32', '小米手环', '微信小程序', '延迟']

@@ -19,7 +19,7 @@ help:
 
 preview:
 	@echo "博客预览：http://$(LOCAL_IP):$(HUGO_PORT)/docs/"
-	hugo server --bind $(HOST) --baseURL http://$(LOCAL_IP):$(HUGO_PORT) --disableFastRender --noBuildLock
+	hugo server --bind $(HOST) --baseURL http://$(LOCAL_IP):$(HUGO_PORT) --buildDrafts --buildFuture --buildExpired --renderToMemory --noBuildLock
 
 admin:
 	bash tools/blog-admin/start.sh --host $(HOST) --port $(ADMIN_PORT) --token $(TOKEN)
@@ -28,7 +28,7 @@ dev:
 	@echo "博客预览：http://$(LOCAL_IP):$(HUGO_PORT)/docs/"
 	@echo "后台地址会在启动后显示访问码。按 Ctrl+C 同时停止两个服务。"
 	@trap 'kill $$hugo_pid $$admin_pid 2>/dev/null; wait $$hugo_pid $$admin_pid 2>/dev/null' INT TERM EXIT; \
-	  hugo server --bind $(HOST) --baseURL http://$(LOCAL_IP):$(HUGO_PORT) --disableFastRender --noBuildLock & hugo_pid=$$!; \
+	  hugo server --bind $(HOST) --baseURL http://$(LOCAL_IP):$(HUGO_PORT) --buildDrafts --buildFuture --buildExpired --renderToMemory --noBuildLock & hugo_pid=$$!; \
 	  bash tools/blog-admin/start.sh --host $(HOST) --port $(ADMIN_PORT) --token $(TOKEN) & admin_pid=$$!; \
 	  wait $$hugo_pid $$admin_pid
 
