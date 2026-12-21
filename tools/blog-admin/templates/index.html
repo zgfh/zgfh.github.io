@@ -32,18 +32,28 @@
       <p id="title-hint" class="hint">将保存为「产品名称说明书.md」</p>
       <div class="label-row"><label>说明书照片</label><span id="count" class="muted">0 / 30</span></div>
       <div class="upload-actions">
-        <button type="button" id="camera-button" class="secondary">＋ 拍照添加</button>
+        <button type="button" id="camera-button" class="secondary">＋ 打开连续相机</button>
         <button type="button" id="album-button" class="secondary">从相册选择</button>
       </div>
-      <input id="camera" type="file" accept="image/*" capture="environment" hidden>
       <input id="album" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" multiple hidden>
-      <p class="hint">可多次拍照或批量选择，每张不超过 20 MB，总计不超过 120 MB。支持 HEIC。</p>
+      <p class="hint">连续相机拍一张后不会关闭，可继续拍摄或完成返回。相册也支持批量选择；每张不超过 20 MB，总计不超过 120 MB。</p>
       <div id="empty">▧<p>从封面开始，按页添加照片</p><small>保持纸面平整、文字清晰，识别效果更好</small></div>
       <ol id="photos" class="photos"></ol>
       <p id="engine" class="hint">正在连接本地识别服务…</p>
       <button id="submit" type="submit" class="primary">提交并保存博客</button>
       <p class="hint center">保存到本地仓库，随后按原有流程发布。</p>
     </form>
+    <section id="camera-panel" class="camera-panel" aria-label="连续拍摄" hidden>
+      <div class="camera-card">
+        <div class="camera-heading"><strong>连续拍摄</strong><span id="camera-count">已拍 0 张</span></div>
+        <video id="camera-preview" autoplay muted playsinline></video>
+        <p id="camera-status" class="hint">首次使用请允许访问后置摄像头。</p>
+        <div class="camera-actions">
+          <button type="button" id="capture-button" class="primary">拍摄下一张</button>
+          <button type="button" id="finish-camera-button" class="secondary">完成拍摄</button>
+        </div>
+      </div>
+    </section>
     <div id="progress" role="status" aria-live="polite" hidden><strong id="progress-text"></strong><p class="hint">识别可能需要几分钟。请保持电脑后台运行。</p></div>
     <p id="error" role="alert" hidden></p>
     <section id="success" hidden>

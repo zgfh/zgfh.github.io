@@ -4,7 +4,7 @@ let token = new URLSearchParams(location.hash.slice(1)).get('token') || sessionS
 if (token) sessionStorage.setItem('blog-admin-token', token);
 // Remove the access code from the address bar after importing it.
 history.replaceState(null, '', location.pathname);
-let photos = [], running = false, connected = false;
+let photos = [], running = false, connected = false, cameraStream = null;
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 function error(message) { $('error').textContent = message; $('error').hidden = !message; }
 function setBusy(value) {
@@ -40,8 +40,26 @@ $('name').oninput = () => {
   const name = $('name').value.trim();
   $('title-hint').textContent = `将保存为「${name ? (name.endsWith('说明书') ? name : name + '说明书') : '产品名称说明书'}.md」`;
 };
-$('camera-button').onclick = () => $('camera').click();
 $('album-button').onclick = () => $('album').click();
+function closeCamera() {
+  if (cameraStream) cameraStream.getTracks().forEach(track => track.stop());
+  cameraStream = null; $('camera-preview').srcObject = null; $('camera-panel').hidden = true;
+}
+async function openCamera() {
+  if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+    error('连续相机需要通过 HTTPS 打开后台。请使用你的 HTTPS 代理地址后重试。');
+    return;
+  }
+  try {
+    cameraStream = await navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: 'environment'}}, audio: false});
+    $('camera-preview').srcObject = cameraStream; $('camera-count').textContent = `已拍 ${photos.length} 张`;
+    $('camera-status').textContent = '拍摄后相机将保持打开，可继续拍下一张。'; $('camera-panel').hidden = false;
+  } catch (e) {
+    error(e.name === 'NotAllowedError' ? '未获得摄像头权限，请在浏览器设置中允许访问摄像头。' : '无法打开摄像头，请确认 HTTPS 代理和后置摄像头可用。');
+  }
+}
+$('camera-button').onclick = openCamera;
+$('finish-camera-button').onclick = closeCamera;
 function render() {
   $('count').textContent = `${photos.length} / 30`; $('empty').hidden = photos.length > 0;
   $('photos').replaceChildren();
@@ -64,12 +82,29 @@ function render() {
     li.append(img, label, actions); $('photos').append(li);
   });
 }
-for (const id of ['camera', 'album']) $(id).onchange = event => {
-  const added = [...event.target.files]; event.target.value = ''; error('');
-  if (photos.length + added.length > 30) return error('最多添加 30 张照片。');
-  if (added.some(file => file.size > 20 * 1024 * 1024)) return error('单张照片不能超过 20 MB。');
-  if ([...photos.map(p => p.file), ...added].reduce((sum, f) => sum + f.size, 0) > 119 * 1024 * 1024) return error('照片总量过大，请分批创建说明书（总计小于 120 MB）。');
+function addPhotos(files) {
+  const added = [...files]; error('');
+  if (photos.length + added.length > 30) { error('最多添加 30 张照片。'); return false; }
+  if (added.some(file => file.size > 20 * 1024 * 1024)) { error('单张照片不能超过 20 MB。'); return false; }
+  if ([...photos.map(p => p.file), ...added].reduce((sum, f) => sum + f.size, 0) > 119 * 1024 * 1024) { error('照片总量过大，请分批创建说明书（总计小于 120 MB）。'); return false; }
   photos.push(...added.map(file => ({file, url: URL.createObjectURL(file)}))); render();
+  return true;
+}
+$('album').onchange = event => { addPhotos(event.target.files); event.target.value = ''; };
+$('capture-button').onclick = () => {
+  const video = $('camera-preview');
+  if (!cameraStream || !video.videoWidth) return;
+  const limit = 4000, scale = Math.min(1, limit / Math.max(video.videoWidth, video.videoHeight));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(video.videoWidth * scale); canvas.height = Math.round(video.videoHeight * scale);
+  canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+  canvas.toBlob(blob => {
+    if (!blob) { error('拍摄失败，请重试。'); return; }
+    const file = new File([blob], `camera-${Date.now()}.jpg`, {type: 'image/jpeg'});
+    if (!addPhotos([file])) { closeCamera(); return; }
+    $('camera-count').textContent = `已拍 ${photos.length} 张`;
+    $('camera-status').textContent = `第 ${photos.length} 张已加入，继续拍摄或点“完成拍摄”。`;
+  }, 'image/jpeg', .92);
 };
 async function poll(id) {
   setBusy(true); $('progress').hidden = false;
@@ -111,8 +146,9 @@ $('form').onsubmit = async event => {
   } catch (e) { error(e.message); $('progress').hidden = true; setBusy(false); }
 };
 $('another').onclick = () => {
+  closeCamera();
   photos.forEach(p => URL.revokeObjectURL(p.url)); photos = []; render();
   $('form').reset(); $('name').oninput(); $('form').hidden = false; $('success').hidden = true; error('');
 };
-window.addEventListener('beforeunload', event => { if (running) { event.preventDefault(); event.returnValue = ''; } });
+window.addEventListener('beforeunload', event => { closeCamera(); if (running) { event.preventDefault(); event.returnValue = ''; } });
 connect();
