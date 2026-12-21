@@ -147,23 +147,25 @@ content/docs/web/
 ### 外部预览规则
 
 - 统一使用固定预览站 `https://blog-preview.t.daozzg.com/`，由一个持续运行的共享预览服务提供博客页面；不要为每篇文章创建临时子域名。
-- 文章通过共享预览目录中的页面路径预览。多篇文章可在同一个预览站并行查看；内容更新后，重新构建或增量更新共享预览目录即可，无需重新部署外网入口。
+- 多篇文章可在同一个预览站并行查看。内容变更应安全同步到 202 的博客工作树，Hugo 开发服务器监听变更并重建；无需手动构建 `public/` 或重新部署外网入口。
 - 每次交付前，实际请求文章页面及其图片、下载链接，确认均返回 HTTP 200。预览仅用于确认效果，不得据此推断允许 push。
 - 固定预览服务由维护者统一管理；除非用户明确要求停止，不要因某一篇文章确认而关闭服务或移除 FRP 路由。
 
 #### 共享预览服务：协作、检查与恢复
 
-共享预览服务由两个固定组件组成：`192.168.1.202` 的 `zgfh-preview-http.service` 在 `192.168.1.202:1315` 提供仓库 `public/` 目录；Home 集群 `192.168.1.205` 上 `home` namespace 的 `home-frpc-taiwan` Pod 通过 `0-project/taiwan/frp/frpc.yaml` 将该地址暴露为 `blog-preview.t.daozzg.com`。FRP 只能由该 Pod 运行，**不得**在 202 或其他机器启动第二个预览 FRPC。
+共享预览服务由两个固定组件组成：`192.168.1.202` 的持久 systemd 服务 `zgfh-preview-http.service` 运行 Hugo 0.150.1，在 `192.168.1.202:1315` 以 `--buildDrafts --buildFuture --buildExpired --renderToMemory` 提供该机博客工作树，启用默认快速重渲染及开机自启；Home 集群 `192.168.1.205` 上 `home` namespace 的 `home-frpc-taiwan` Pod 通过 `0-project/taiwan/frp/frpc.yaml` 将该地址暴露为 `blog-preview.t.daozzg.com`。FRP 只能由该 Pod 运行，**不得**在 202 或其他机器启动第二个预览 FRPC。
 
-1. 在构建、重启或宣称服务故障前，先检查外部页面、两个 systemd 服务和本地页面：
+202 与当前工作区是独立检出，提交或 push 不会自动同步未提交文件。更新预览前先核对双方工作树、目标文件及版本；只同步本次文章及附件，保留预览机其他未提交内容，不使用 `rsync --delete` 或直接覆盖未核对的文件。等待 Hugo 重建后实际请求页面、图片和下载文件，确认 HTTP 200。草稿只在预览构建中显示，`static/` 附件仍可能随正式站公开。
+
+1. 在构建、重启或宣称服务故障前，先检查外部页面、HTTP 服务和本地页面：
 
    ```bash
    curl -fsS -o /dev/null -w '%{http_code}\n' \
      'https://blog-preview.t.daozzg.com/docs/<文章路径>/'
    ssh -o ConnectTimeout=15 -T root@192.168.1.202 \
-     'systemctl is-active zgfh-preview-http.service zgfh-preview-frpc.service; \
+     'systemctl is-active zgfh-preview-http.service; \
       curl -fsS -o /dev/null -w "local=%{http_code}\\n" \
-        http://127.0.0.1:1315/docs/<文章路径>/'
+        http://192.168.1.202:1315/docs/<文章路径>/'
    ```
 
 2. 若本地页面返回 `200` 而外部请求失败，任何 agent 都可以重启已有的共享服务，但**必须且只能**通过仓库内的统一入口执行。该入口在 205 上使用 `flock` 串行化操作，并依次重启 202 的 HTTP 服务和 205 的 FRPC Pod；并发调用会等待同一把锁，不能再各自执行 `systemctl`、另起 FRPC 或重配入口：
@@ -172,4 +174,5 @@ content/docs/web/
    bash scripts/restart_preview.sh
    ```
 
-3. 若本地页面为 `404` 或旧内容，说明 `public/` 尚未构建到最新工作树；由负责该文章的 agent 构建一次后再检查，其他 agent 不重复构建。若统一重启入口报服务不存在（`Unit ... could not be found`）、重启失败，或 FRP 配置/入口需要变更，停止操作并报告维护者；不得猜测启动参数、重建 transient unit，或改动 FRP/DNS。
+3. 若本地页面为 `404` 或旧内容，先核对预览机实际文件、Hugo 重建状态和服务日志；预览站使用内存输出，不要把旧的 `public/` 当作当前内容。新文件同步后可能触发全站重建，应等待完成再核验。2026-12-21 曾出现说明书文件已同步且 Hugo 清单可见，但监听未刷新页面；触碰文件未生效，通过上面的统一入口重启后全量构建约 6 分钟才恢复，页面及图片均为 200。重启会短暂影响共享入口，应先核对其他工作，避免重复重启。
+4. 202 的服务为持久 systemd 单元 `/etc/systemd/system/zgfh-preview-http.service`；排查前以 `systemctl cat` 和 `systemctl show` 核对实际配置。不得另起 FRPC；FRP 或 DNS 需要更改时先核实现状。
