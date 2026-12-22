@@ -1076,6 +1076,17 @@
     "url": "https://www.anthropic.com/claude-sonnet-5-5"
   },
   {
+    "date": "2026-12-21",
+    "kind": "发布",
+    "name": "Claude Sonnet 5.6",
+    "note": "Anthropic 发布 Claude Sonnet 5.6（claude-sonnet-5-6）：面向边界明确的编程、代理与企业负载，速度更快，定价每百万词元输入 2、输出 10 美元（为 Opus 5.6 的一半）；1M 上下文、128K 最大输出，自适应思考常开、默认 effort 为 medium；在 Claude API、Claude Platform on AWS、Google Cloud（Anthropic 托管）与 Microsoft Foundry 提供，并成为 Claude 免费版的默认模型。",
+    "org": "Anthropic",
+    "source": "Anthropic 发布公告",
+    "stage": "Claude API / AWS / Google Cloud / Microsoft Foundry",
+    "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "url2": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview"
+  },
+  {
     "date": "2024-06-10",
     "kind": "研究公开",
     "name": "Apple Foundation Models",
@@ -4010,6 +4021,16 @@
     "org": "Moonshot",
     "source": "月之暗面权重发布公告",
     "url": "https://x.com/Kimi_Moonshot/status/2118010528123773297"
+  },
+  {
+    "date": "2026-12-21",
+    "kind": "发布",
+    "name": "Kimi K3.2 Flash",
+    "note": "月之暗面在 Kimi Code 上线 K3.2 Flash（模型 ID k3.2-flash）：Kimi 首个 Flash 模型，旨在平衡速度、成本与性能，1M（1048576）上下文，原生支持图像与视频输入，支持 low/high/max 思考强度（默认 high）；旧 Andante 与新 Plus 及以上会员可用。",
+    "org": "Moonshot",
+    "source": "官方更新日志",
+    "stage": "Kimi Code（模型 ID k3.2-flash）",
+    "url": "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html#k3-2-flash-is-live-december-21-2026"
   },
   {
     "date": "2026-07-27",
