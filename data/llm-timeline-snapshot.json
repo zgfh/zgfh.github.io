@@ -1028,6 +1028,17 @@
     "url": "https://www.anthropic.com/claude-opus-5-5"
   },
   {
+    "date": "2026-12-21",
+    "kind": "发布",
+    "name": "Claude Opus 5.6",
+    "note": "Anthropic 发布 Claude Opus 5.6（claude-opus-5-6）：面向长程代理式编程与知识工作，较 Opus 5.5 在视觉与空间理解上明显提升（仿真、前端、3D 建模、密集图表与文档阅读等）；自适应思考常开、默认 effort 为 medium，1M 上下文、128K 最大输出；定价每百万词元输入 4、输出 20 美元，在 Claude API、Claude Platform on AWS、Google Cloud（Anthropic 托管）与 Microsoft Foundry 提供。",
+    "org": "Anthropic",
+    "source": "Anthropic 发布公告",
+    "stage": "Claude API / AWS / Google Cloud / Microsoft Foundry",
+    "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "url2": "https://platform.claude.com/docs/en/models/opus-5-6/overview"
+  },
+  {
     "date": "2025-09-29",
     "kind": "发布",
     "name": "Claude Sonnet 4.5",
@@ -4669,6 +4680,17 @@
     "stage": "ChatGPT Work / Codex / API 同步发布",
     "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol",
     "url2": "https://developers.openai.com/api/docs/guides/latest-model"
+  },
+  {
+    "date": "2026-12-21",
+    "kind": "受限开放",
+    "name": "GPT-6.2 Cyber",
+    "note": "OpenAI 发布 GPT-6.2 Cyber：GPT-6.2 Astra 的网络安全专用变体，面向授权安全工作的漏洞发现、利用开发与二进制/固件分析（可在无源码时直接补丁二进制并在设备上验证）；在 ExploitBench Plus 等网络安全评测上明显优于 GPT-6 Cyber 与 GPT-6.2 Astra，按预备框架评为网络安全 Critical 级；先向 Daybreak Red 定向客户开放（含通过 Amazon Bedrock），同时向全部 Daybreak Red 客户开放网络安全拒答更少的 GPT-6.3 Astra。",
+    "org": "OpenAI",
+    "source": "官方发布公告",
+    "stage": "定向受限开放（Daybreak Red，含 Amazon Bedrock）",
+    "url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+    "url2": "https://deploymentsafety.openai.com/gpt-6-2-cyber"
   },
   {
     "date": "2026-12-11",
