@@ -6265,6 +6265,16 @@
     "url2": "https://huggingface.co/OpenGVLab/InternVL2_5-8B"
   },
   {
+    "date": "2026-12-23",
+    "kind": "发布",
+    "name": "Sage-NCP-Preview-9B-Instruct",
+    "note": "上海人工智能实验室（InternLM）发布 Sage-NCP-Preview-9B-Instruct：8.9B 稠密语言模型，262,144 词元上下文，英中双语，Apache 2.0 开放权重。",
+    "org": "上海人工智能实验室",
+    "source": "官方模型卡",
+    "stage": "开放权重（Hugging Face）",
+    "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Instruct"
+  },
+  {
     "date": "2023-11-06",
     "kind": "开放权重",
     "name": "XVERSE-65B",
